@@ -1,6 +1,37 @@
 # ConectaDoação — Projeto Lagarta
 
-Projeto extensionista desenvolvido com **HTML5, CSS3 e JavaScript**.
+Projeto extensionista desenvolvido com **Next.js, React, CSS3 e JavaScript**.
+
+## Executar a versão Next.js
+
+Requer Node.js 20.9 ou superior e npm.
+
+```bash
+npm install
+npm run dev
+```
+
+Abra http://localhost:3000. Para verificar e executar em produção:
+
+```bash
+npm test
+npm run build
+npm start
+```
+
+As páginas ficam em `app/`, com rotas `/`, `/como-funciona`, `/locais`, `/quero-doar`, `/sobre` e `/login`. O layout global importa `css/style.css`. Os scripts em `js/` preservam a lógica de cesta, filtros e endereço e são agrupados automaticamente por `scripts/build-client.mjs` antes de iniciar ou compilar. Os links fazem navegação completa para reinicializar cada página e seus eventos. Links antigos `.html` redirecionam para as novas rotas. O login continua demonstrativo, sem autenticação real.
+
+### Enviar ao GitHub
+
+Revise os arquivos com `git status`, faça o commit e envie ao repositório:
+
+```bash
+git add .
+git commit -m "Migra ConectaDoação para Next.js"
+git push
+```
+
+O `.gitignore` exclui dependências, builds e arquivos de ambiente. Versione `package-lock.json`. Para reproduzir as versões verificadas, use `npm ci`. Para publicar o site, importe o repositório em um serviço com suporte a Next.js, como a Vercel. O GitHub guarda o código; esta configuração não publica diretamente no GitHub Pages.
 
 ## 1. Ideação
 
@@ -39,6 +70,8 @@ A página de locais reúne quatro opções reais em São Paulo (SP), com links p
 
 ## 4. Tecnologias utilizadas
 
+- Next.js (App Router)
+- React
 - HTML5
 - CSS3
 - JavaScript
@@ -48,26 +81,19 @@ A página de locais reúne quatro opções reais em São Paulo (SP), com links p
 ## 5. Estrutura do projeto
 
 ```text
-projeto-lagarta-conectadoacao/
-│
-├── index.html
-├── como-funciona.html
-├── locais.html
-├── quero-doar.html
-├── sobre.html
-├── README.md
-├── css/
-│   └── style.css
-├── js/
-│   ├── inicio.js
-│   ├── doacoes.js
-│   └── locais.js
-└── img/
+app/                  # Páginas React e layout do Next.js
+css/style.css         # Estilos responsivos
+js/                   # Lógica de doações, locais e endereço
+scripts/              # Agrupamento dos scripts do navegador
+public/scripts/       # Gerado automaticamente (não versionado)
+tests/                # Testes de comportamento
+next.config.mjs       # Redirecionamentos das URLs antigas
+package.json          # Dependências e comandos
 ```
 
 ## 6. HTML5
 
-O arquivo `index.html` é responsável pela estrutura da aplicação.
+A página `app/page.jsx` define o início da aplicação; `app/layout.jsx` define o documento compartilhado. Os exemplos HTML abaixo descrevem a estrutura semântica original, preservada no JSX.
 
 O início do documento utiliza:
 
@@ -152,11 +178,15 @@ Quando a tela possui até 620 pixels, os cartões passam a ocupar uma coluna.
 
 Na página **Início**, o JavaScript mostra orientações rápidas por categoria e abre **Quero doar** com a categoria escolhida. Em **Quero doar**, permite adicionar itens e quantidades a uma cesta. As escolhas são salvas no navegador e permanecem ao atualizar a página. A cesta mostra o total, permite remover itens ou esvaziá-la. Ao seguir para **Locais**, as categorias escolhidas são usadas para mostrar apenas pontos compatíveis, e os itens da cesta aparecem em um resumo. A página permite buscar por nome ou item e filtrar por categoria, bairro ou retirada agendada. Os cartões de locais continuam visíveis sem JavaScript.
 
-1. Faça o download ou clone o repositório.
-2. Abra a pasta do projeto no Visual Studio Code.
-3. Abra o arquivo `index.html` no navegador.
+1. Clone o repositório e abra a pasta no terminal.
+2. Execute `npm install` e `npm run dev`.
+3. Acesse http://localhost:3000.
 
-Também é possível utilizar a extensão **Live Server** no Visual Studio Code.
+Em **Quero doar**, informe rua, número, cidade e estado e clique em **Encontrar ponto mais próximo**. A busca consulta a API pública do [Photon](https://github.com/komoot/photon), com dados do OpenStreetMap, e pede confirmação do endereço encontrado. Não exige chave de API. O endereço confirmado e o local escolhido são mantidos temporariamente em `sessionStorage` para compartilhar a origem e o destino entre as duas páginas. Apagar ou editar o campo remove a origem confirmada anterior. Precisa de internet; para testar, execute `npm run dev` e abra `http://localhost:3000/quero-doar`.
+
+O site estima as distâncias em linha reta até referências das ruas de três pontos de entrega (as coordenadas e os identificadores OSM estão em `js/entrega.js`). Essas referências não são os números exatos: tanto a distância quanto a indicação de proximidade são aproximadas, e não representam o trajeto real. A sugestão considera as categorias da cesta e a restrição a livros didáticos do GRAACC. A pessoa pode escolher qualquer ponto e abrir a rota para o endereço completo no Google Maps. A escolha não agenda nem registra uma entrega. Se a busca falhar, a seleção manual continua disponível.
+
+O serviço público do Photon tem uso limitado e não garante disponibilidade. Para um site com maior volume, utilize uma instância própria ou um provedor contratado e cadastre as coordenadas exatas das entradas dos pontos.
 
 ## 9. Como publicar no GitHub
 
@@ -207,3 +237,12 @@ O projeto também mostrou a importância de pensar a tecnologia não apenas como
 
 **Nome:** [NOME DO INTEGRANTE]  
 **RA:** [RA DO INTEGRANTE]
+
+
+### Conexão entre Locais, Quero doar e Google Maps
+
+Cada ponto de entrega em **Locais** tem os links **Doar neste local** e **Ver rota no Google Maps**. O primeiro abre **Quero doar** com o local selecionado; a seleção e o endereço confirmado são recuperados ao navegar na mesma aba. As duas páginas geram rotas para o mesmo endereço completo do destino. Sem uma origem confirmada, o Google Maps permite definir o ponto de partida. A opção Unibes continua com retirada agendada, sem endereço de entrega inventado.
+
+Os destinos e a geração das URLs ficam centralizados em `js/entrega.js`. Usamos [Maps URLs](https://developers.google.com/maps/documentation/urls/get-started), que não exigem chave de API. A rota abre no Google Maps; não há mapa incorporado nem agendamento automático.
+
+O botão **DOAR**, no final de **Quero doar**, limpa a cesta e os dados temporários de endereço e destino, reiniciando o formulário na própria página para uma nova doação. Ele não envia pedidos nem agenda entregas com as instituições.

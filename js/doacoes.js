@@ -31,10 +31,23 @@ const resumo = document.querySelector('.cesta-resumo');
 const total = document.querySelector('#total-cesta');
 const linkLocais = document.querySelector('#ver-locais');
 
-let cesta = JSON.parse(localStorage.getItem('conectadoacao-cesta-v1')) || [];
+let cesta = [];
+try {
+    const salva = JSON.parse(localStorage.getItem('conectadoacao-cesta-v1'));
+    if (Array.isArray(salva)) {
+        cesta = salva.filter(item => item && Object.hasOwn(categorias, item.categoria) &&
+            typeof item.nome === 'string' && Number.isFinite(item.quantidade) && item.quantidade > 0);
+    }
+} catch (_) {
+    // Dados inválidos ou armazenamento bloqueado não devem interromper a página.
+}
 
 function salvarCesta() {
-    localStorage.setItem('conectadoacao-cesta-v1', JSON.stringify(cesta));
+    try {
+        localStorage.setItem('conectadoacao-cesta-v1', JSON.stringify(cesta));
+    } catch (_) {
+        // A cesta continua funcionando em memória quando o navegador bloqueia a gravação.
+    }
 }
 
 function mostrarCesta() {
@@ -80,12 +93,13 @@ function mostrarCesta() {
     total.textContent = quantidadeTotal + ' item(ns) escolhido(s)';
 
     if (categoriasEscolhidas.length > 0) {
-        linkLocais.href = 'locais.html?categorias=' + categoriasEscolhidas.join(',');
+        linkLocais.href = '/locais?categorias=' + categoriasEscolhidas.join(',');
     } else {
-        linkLocais.href = 'locais.html';
+        linkLocais.href = '/locais';
     }
 
     salvarCesta();
+    document.dispatchEvent(new CustomEvent('cesta-atualizada'));
 }
 
 function adicionarNaCesta(categoria, nome, quantidade) {
@@ -156,3 +170,27 @@ const categoriaDaUrl = new URLSearchParams(window.location.search).get('categori
 mostrarCategoria(categorias[categoriaDaUrl] ? categoriaDaUrl : 'roupas');
 mostrarCesta();
 secao.hidden = false;
+
+
+// Reinicia na própria página, sem depender de redirecionamento ou recarga.
+document.querySelector('#doar').addEventListener('click', function () {
+    cesta = [];
+    Entrega.salvar({ local: null, origem: null });
+    document.dispatchEvent(new CustomEvent('doacao-reiniciada'));
+    mostrarCesta();
+    mostrarCategoria('roupas');
+
+    const mensagem = document.querySelector('#mensagem-nova-doacao');
+    mensagem.textContent = 'Cesta limpa! Tudo pronto para começar uma nova doação.';
+    mensagem.hidden = false;
+    mensagem.focus({ preventScroll: true });
+    mensagem.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+    // Evita restaurar a escolha antiga em uma atualização da página.
+    try {
+        const url = new URL(window.location.href);
+        ['local', 'categoria', 'nova'].forEach(parametro => url.searchParams.delete(parametro));
+        url.hash = '';
+        window.history.replaceState(null, '', url.href);
+    } catch (_) { /* Alguns navegadores restringem o histórico em arquivos locais. */ }
+});

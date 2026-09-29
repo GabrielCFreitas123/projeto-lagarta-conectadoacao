@@ -75,3 +75,34 @@ regiao.addEventListener('change', filtrarLocais);
 document.querySelector('.filtros-locais').hidden = false;
 resultado.hidden = false;
 filtrarLocais();
+
+
+// Compartilha a origem e o destino escolhidos com a página Quero doar.
+function conectarEntrega() {
+    const entrega = Entrega.ler();
+    const avisoOrigem = document.querySelector('#origem-locais');
+    avisoOrigem.hidden = false;
+    avisoOrigem.replaceChildren();
+    const mensagem = document.createElement('span');
+    mensagem.textContent = entrega.origem ?
+        'As rotas usam o endereço confirmado em Quero doar. ' :
+        'Escolha um local para preparar sua doação. Você pode informar sua origem em Quero doar ou no Google Maps. ';
+    const alterar = document.createElement('a');
+    alterar.href = '/quero-doar#titulo-endereco';
+    alterar.textContent = entrega.origem ? 'Alterar endereço' : 'Informar endereço';
+    avisoOrigem.append(mensagem, alterar);
+    document.querySelectorAll('[data-ponto]').forEach(card => {
+        const id = card.dataset.ponto;
+        card.querySelector('.rota-local').href = Entrega.urlRota(id);
+        card.classList.toggle('local-escolhido', entrega.local === id);
+        card.querySelector('.escolher-local').textContent = entrega.local === id ? 'Continuar doação neste local' : 'Doar neste local';
+    });
+}
+document.querySelectorAll('[data-ponto]').forEach(card => {
+    card.querySelector('.escolher-local').addEventListener('click', () => {
+        Entrega.salvar({ local: card.dataset.ponto });
+    });
+});
+conectarEntrega();
+// Atualiza também quando o navegador restaura a página pelo botão Voltar.
+window.addEventListener('pageshow', conectarEntrega);

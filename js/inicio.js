@@ -15,7 +15,7 @@ const link = document.querySelector('#continuar-doacao');
 function escolherCategoria(categoria) {
     titulo.textContent = orientacoes[categoria][0];
     dica.textContent = orientacoes[categoria][1];
-    link.href = 'quero-doar.html?categoria=' + categoria;
+    link.href = '/quero-doar?categoria=' + categoria;
 
     botoes.forEach(function (botao) {
         const selecionado = botao.dataset.categoria === categoria;

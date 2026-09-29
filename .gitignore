@@ -2,3 +2,13 @@
 tmp/
 output/
 *.zip
+
+node_modules/
+.next/
+out/
+public/scripts/
+.env*
+!.env.example
+npm-debug.log*
+
+.pnpm-store/
