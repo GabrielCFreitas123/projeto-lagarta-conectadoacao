@@ -44,7 +44,7 @@ As páginas ficam em `app/`, com rotas `/`, `/como-funciona`, `/locais`, `/quero
 
 ### O que os testes cobrem
 
-`npm test` executa 12 testes de comportamento, incluindo cesta persistida, sugestão de local, geração de rotas e seleção manual quando a busca de endereço falha.
+`npm test` executa 14 testes de comportamento, incluindo cesta persistida, sugestão de local, geração de rotas e seleção manual quando a busca de endereço falha.
 
 ### Enviar ao GitHub
 
