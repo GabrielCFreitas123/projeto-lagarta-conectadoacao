@@ -1,13 +1,26 @@
 # ConectaDoação — Projeto Lagarta
 
-Projeto extensionista desenvolvido com **Next.js, React, CSS3 e JavaScript**.
+Projeto extensionista em **Next.js, React, JavaScript e CSS** que ajuda quem quer doar roupas, alimentos, livros ou brinquedos a encontrar pontos de recebimento em São Paulo.
+
+**O que dá para experimentar:** montar uma cesta de itens, filtrar instituições compatíveis e abrir uma rota no Google Maps. A busca de endereço usa o Photon; se estiver indisponível, ainda é possível escolher um local manualmente. O site orienta a entrega, mas não envia pedidos nem agenda doações.
+
+```mermaid
+flowchart LR
+    A["Escolher os itens"] --> B["Montar a cesta"]
+    B --> C["Encontrar um local compatível"]
+    C --> D["Abrir a rota no Google Maps"]
+```
+
+[Relatório técnico](RELATORIO-TECNICO.md) · [Versão original em HTML (arquivada)](https://github.com/GabrielCFreitas123/Projeto-lagarta)
 
 ## Executar a versão Next.js
 
 Requer Node.js 20.9 ou superior e npm.
 
 ```bash
-npm install
+git clone https://github.com/GabrielCFreitas123/projeto-lagarta-conectadoacao.git
+cd projeto-lagarta-conectadoacao
+npm ci
 npm run dev
 ```
 
@@ -45,18 +58,7 @@ A proposta do projeto é criar uma experiência simples e acessível para orient
 
 ## 2. Protótipo inicial
 
-Antes da implementação, recomenda-se criar um protótipo da interface em papel, Figma, Canva ou outra ferramenta.
-
-Adicione nesta seção as imagens reais do protótipo utilizado pelo grupo.
-
-Exemplo:
-
-```md
-![Protótipo da página inicial](img/prototipo-home.png)
-![Protótipo da seção de doações](img/prototipo-doacoes.png)
-```
-
-> Importante: substitua esta orientação pelas imagens do protótipo produzido pelo grupo antes da entrega final.
+Os arquivos do protótipo original não estão neste repositório. O diagrama no início deste README resume o fluxo implementado na versão atual.
 
 ## 3. Caráter extensionista
 
@@ -179,7 +181,7 @@ Quando a tela possui até 620 pixels, os cartões passam a ocupar uma coluna.
 Na página **Início**, o JavaScript mostra orientações rápidas por categoria e abre **Quero doar** com a categoria escolhida. Em **Quero doar**, permite adicionar itens e quantidades a uma cesta. As escolhas são salvas no navegador e permanecem ao atualizar a página. A cesta mostra o total, permite remover itens ou esvaziá-la. Ao seguir para **Locais**, as categorias escolhidas são usadas para mostrar apenas pontos compatíveis, e os itens da cesta aparecem em um resumo. A página permite buscar por nome ou item e filtrar por categoria, bairro ou retirada agendada. Os cartões de locais continuam visíveis sem JavaScript.
 
 1. Clone o repositório e abra a pasta no terminal.
-2. Execute `npm install` e `npm run dev`.
+2. Execute `npm ci` e `npm run dev`.
 3. Acesse http://localhost:3000.
 
 Em **Quero doar**, informe rua, número, cidade e estado e clique em **Encontrar ponto mais próximo**. A busca consulta a API pública do [Photon](https://github.com/komoot/photon), com dados do OpenStreetMap, e pede confirmação do endereço encontrado. Não exige chave de API. O endereço confirmado e o local escolhido são mantidos temporariamente em `sessionStorage` para compartilhar a origem e o destino entre as duas páginas. Apagar ou editar o campo remove a origem confirmada anterior. Precisa de internet; para testar, execute `npm run dev` e abra `http://localhost:3000/quero-doar`.
