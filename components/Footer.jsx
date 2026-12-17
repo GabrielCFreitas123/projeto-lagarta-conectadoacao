@@ -5,10 +5,11 @@ export default function Footer() {
             <section>
                 <strong>ConectaDoação</strong>
                 <p>Projeto acadêmico desenvolvido com Next.js, React e CSS.</p>
-                <p>Desenvolvido por Gabriel Freitas — Matrícula: 10771415</p>
+                <p>Desenvolvido por Gabriel Freitas</p>
             </section>
             <p>© 2026 ConectaDoação</p>
         </section>
     </footer>
   );
 }
+

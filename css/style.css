@@ -900,3 +900,123 @@ a:focus-visible {
 .finalizar-doacao button:focus-visible { outline: 3px solid #aa6b00; outline-offset: 3px; }
 .finalizar-doacao p { margin-top: 12px; color: #4e6056; font-size: .9rem; }
 .mensagem-nova-doacao { margin-bottom: 24px; padding: 18px; border-radius: 12px; background: #e8f5ee; color: #145436; font-weight: bold; }
+
+/* Página inicial: a identidade verde e a ação de doar em primeiro plano. */
+.inicio .hero {
+    padding: clamp(40px, 7vw, 88px) 0;
+    border-bottom: 1px solid #d4e7d9;
+    background: radial-gradient(ellipse at 90% 7%, #d4ecdc, transparent 55%), #edf7f1;
+}
+
+.inicio .hero-grid { gap: clamp(24px, 5vw, 60px); }
+.inicio .hero h1 {
+    max-width: 17ch;
+    color: #163026;
+    font-size: clamp(2.15rem, 5vw, 3.7rem);
+    letter-spacing: -0.045em;
+    text-wrap: balance;
+}
+.inicio .hero h1 span { color: #17623c; }
+.inicio .hero-texto > p { max-width: 50ch; color: #45594d; }
+.inicio .hero-acoes a,
+.inicio .orientacao-inicio a { gap: 10px; border-radius: 12px; }
+.inicio .botao-principal { background: #17623c; }
+.inicio .botao-principal:hover { background: #124d30; }
+.inicio .botao-secundario { color: #145233; border-color: #adccba; }
+.inicio .botao-secundario:hover { background: #f7fbf8; border-color: #2c7750; }
+.inicio .hero-dados { padding-top: 16px; border-top: 1px solid #bcd7c5; }
+.inicio .hero-dados strong { color: #145233; }
+
+.inicio .hero-card {
+    padding: clamp(20px, 4vw, 36px);
+    background: linear-gradient(145deg, #14482f, #103925);
+    border: 1px solid #286440;
+    border-radius: 24px;
+    box-shadow: 0 18px 44px #143b2820;
+}
+.hero-card-selo {
+    display: inline-block;
+    padding: 3px 10px;
+    margin-bottom: 10px;
+    border-radius: 999px;
+    color: #d7f6e1;
+    background: #285a3e;
+    font-size: 0.82rem;
+    font-weight: 700;
+}
+.hero-passos { display: grid; gap: 12px; margin-top: 18px; list-style: none; }
+.hero-passos li { display: flex; align-items: flex-start; gap: 10px; }
+.hero-passo-numero {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    flex: 0 0 32px;
+    color: #124a2d;
+    background: #d7f6e1;
+    border-radius: 9px;
+    font-size: 0.78rem;
+    font-weight: 700;
+}
+.hero-passos strong,
+.hero-passos li div span { display: block; }
+.hero-passos li div span { color: #d7e8de; font-size: 0.9rem; }
+
+.inicio .titulo-secao h2 { color: #163026; }
+.inicio .categorias-inicio button {
+    position: relative;
+    display: grid;
+    justify-items: start;
+    min-height: 88px;
+    gap: 6px;
+    padding: 12px;
+    border-radius: 14px;
+    font-weight: 700;
+    text-align: left;
+    overflow-wrap: anywhere;
+}
+.inicio .categorias-inicio button:hover { border-color: #247a4d; background: #f2f8f4; }
+.inicio .categorias-inicio button[aria-pressed="true"] {
+    color: #124a2d;
+    background: #e5f4ea;
+    border-color: #17623c;
+    box-shadow: inset 0 0 0 1px #17623c;
+}
+.categoria-inicio-icone {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 9px;
+    background: #eef6f0;
+    font-size: 1.15rem;
+}
+.categoria-inicio-marca {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    display: none;
+    width: 21px;
+    height: 21px;
+    place-items: center;
+    border-radius: 50%;
+    background: #17623c;
+    color: #fff;
+    font-size: 0.75rem;
+}
+.inicio button[aria-pressed="true"] .categoria-inicio-marca { display: grid; }
+.inicio .orientacao-inicio {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    border-left: 4px solid #247a4d;
+    text-align: left;
+}
+.inicio .orientacao-inicio h3 { color: #145233; }
+.inicio .orientacao-inicio p { margin: 4px 0 0; }
+@media (max-width: 600px) {
+    .inicio .hero h1 { letter-spacing: -0.035em; }
+    .inicio .orientacao-inicio a { width: 100%; }
+}
