@@ -230,16 +230,7 @@ Com o CSS3, foram trabalhados layout, cores, espaçamento, responsividade e adap
 O projeto também mostrou a importância de pensar a tecnologia não apenas como exercício acadêmico, mas como ferramenta capaz de apoiar necessidades da sociedade.
 
 ## 12. Integrantes
-
-**Nome:** Gabriel Freitas  
-**RA:** 10771415
-
-**Nome:** [NOME DO INTEGRANTE]  
-**RA:** [RA DO INTEGRANTE]
-
-**Nome:** [NOME DO INTEGRANTE]  
-**RA:** [RA DO INTEGRANTE]
-
+**Nome:** Gabriel Freitas
 
 ### Conexão entre Locais, Quero doar e Google Maps
 
