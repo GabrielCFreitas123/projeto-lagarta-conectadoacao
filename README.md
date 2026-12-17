@@ -1,19 +1,25 @@
-# ConectaDoação — Projeto Lagarta
+# ConectaDoação | Projeto Lagarta
 
-Projeto extensionista em **Next.js, React, JavaScript e CSS** que ajuda quem quer doar roupas, alimentos, livros ou brinquedos a encontrar pontos de recebimento em São Paulo.
+![ConectaDoação: escolha os itens, encontre um ponto de doação e planeje a entrega em São Paulo.](docs/conectadoacao-capa.svg)
 
-**O que dá para experimentar:** montar uma cesta de itens, filtrar instituições compatíveis e abrir uma rota no Google Maps. A busca de endereço usa o Photon; se estiver indisponível, ainda é possível escolher um local manualmente. O site orienta a entrega, mas não envia pedidos nem agenda doações.
+**Doe o que você não usa. Ajude quem precisa.** Uma aplicação extensionista que orienta a doação de roupas, alimentos, livros e brinquedos em São Paulo.
 
-```mermaid
-flowchart LR
-    A["Escolher os itens"] --> B["Montar a cesta"]
-    B --> C["Encontrar um local compatível"]
-    C --> D["Abrir a rota no Google Maps"]
-```
+[Experimentar a demonstração](https://gabrielcfreitas123.github.io/GabrielCFreitas123/#demo) · **[Ver roadmap](ROADMAP.md)** · [Ler o relatório técnico](RELATORIO-TECNICO.md) · [Versão original em HTML](https://github.com/GabrielCFreitas123/Projeto-lagarta)
 
-**[Experimente a demonstração no portfólio](https://gabrielcfreitas123.github.io/GabrielCFreitas123/#demo)**: escolha uma categoria e veja os pontos compatíveis. É uma versão simplificada, não o aplicativo Next.js completo.
+## Comece por aqui
 
-[Relatório técnico](RELATORIO-TECNICO.md) · [Versão original em HTML (arquivada)](https://github.com/GabrielCFreitas123/Projeto-lagarta)
+| Etapa | O que você pode fazer |
+| --- | --- |
+| **01 · Escolher** | Selecione uma das quatro categorias e veja os cuidados com os itens. |
+| **02 · Montar a cesta** | Registre itens e quantidades. A lista fica no seu navegador. |
+| **03 · Encontrar um local** | Filtre os pontos compatíveis, consulte as condições e escolha como entregar. |
+| **04 · Planejar a rota** | Abra o trajeto no Google Maps. Se a busca de endereço falhar, escolha o destino manualmente. |
+
+A demonstração do portfólio é **simplificada**: permite escolher categorias e ver os locais compatíveis. Para experimentar a cesta, a busca de endereço e os links de rota, execute o aplicativo Next.js completo conforme os passos abaixo. O site **não agenda nem registra doações**.
+
+## O projeto por dentro
+
+**Next.js (App Router)** e **React** organizam as páginas; **JavaScript** no navegador cuida da cesta, dos filtros e da busca; **CSS** adapta a interface a diferentes telas. O endereço é consultado pelo **Photon** (OpenStreetMap), e a rota abre no **Google Maps** em outra página. Não há API interna, banco de dados ou autenticação real. O [relatório técnico](RELATORIO-TECNICO.md) detalha responsabilidades, rotas e integrações.
 
 ## Executar a versão Next.js
 
@@ -215,15 +221,7 @@ Troque `URL_DO_SEU_REPOSITORIO` pelo endereço do repositório criado no GitHub.
 
 ## 10. Melhorias futuras
 
-Algumas possíveis melhorias são:
-
-- ampliar e revisar periodicamente os locais cadastrados;
-- adicionar busca por bairro ou cidade;
-- utilizar mapa;
-- adicionar contatos e links oficiais;
-- permitir cadastro de novos pontos;
-- armazenar informações utilizando banco de dados;
-- criar uma versão com API e backend.
+Consulte o [roadmap](ROADMAP.md) para distinguir recursos já entregues, próximas prioridades e ideias ainda sem compromisso de implementação.
 
 ## 11. Conclusão
 
