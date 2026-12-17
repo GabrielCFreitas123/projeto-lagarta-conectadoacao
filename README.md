@@ -11,6 +11,8 @@ flowchart LR
     C --> D["Abrir a rota no Google Maps"]
 ```
 
+**[Experimente a demonstração no portfólio](https://gabrielcfreitas123.github.io/GabrielCFreitas123/#demo)**: escolha uma categoria e veja os pontos compatíveis. É uma versão simplificada, não o aplicativo Next.js completo.
+
 [Relatório técnico](RELATORIO-TECNICO.md) · [Versão original em HTML (arquivada)](https://github.com/GabrielCFreitas123/Projeto-lagarta)
 
 ## Executar a versão Next.js
@@ -33,6 +35,10 @@ npm start
 ```
 
 As páginas ficam em `app/`, com rotas `/`, `/como-funciona`, `/locais`, `/quero-doar`, `/sobre` e `/login`. O layout global importa `css/style.css`. Os scripts em `js/` preservam a lógica de cesta, filtros e endereço e são agrupados automaticamente por `scripts/build-client.mjs` antes de iniciar ou compilar. Os links fazem navegação completa para reinicializar cada página e seus eventos. Links antigos `.html` redirecionam para as novas rotas. O login continua demonstrativo, sem autenticação real.
+
+### O que os testes cobrem
+
+`npm test` executa 12 testes de comportamento, incluindo cesta persistida, sugestão de local, geração de rotas e seleção manual quando a busca de endereço falha.
 
 ### Enviar ao GitHub
 
